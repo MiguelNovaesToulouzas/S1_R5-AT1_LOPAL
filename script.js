@@ -1,8 +1,13 @@
-let somadeTudo = 0;
-// somadeTudo = soma de todos os números de 1 até 10;
-for (let i = 1; i <= 10; i++) {
-     somadeTudo += i;
-     //Adiciona o número atual à soma total
+let numTabuada = Number(prompt("Digite um número para ver a tabuada dele:"));
 
+if (isNaN(numTabuada)) {
+    Number(prompt("Insira um número realmente válido"));
+} else {
+    let msg = `Tabuada do ${numTabuada}: `;
+
+    for (let i = 1; i <= 10; i++) {
+        msg += `${numTabuada} x ${i} = ${numTabuada * i} ; `;
+    }
+
+    alert(msg);
 }
-alert (`A soma de todos os números de 1 até 10 é ${somadeTudo}`);
