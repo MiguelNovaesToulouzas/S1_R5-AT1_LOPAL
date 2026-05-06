@@ -1,13 +1,45 @@
-let numTabuada = Number(prompt("Digite um número para ver a tabuada dele:"));
+let produtos = [];
+let opcao;
 
-if (isNaN(numTabuada)) {
-    Number(prompt("Insira um número realmente válido"));
-} else {
-    let msg = `Tabuada do ${numTabuada}: `;
-
-    for (let i = 1; i <= 10; i++) {
-        msg += `${numTabuada} x ${i} = ${numTabuada * i} ; `;
-    }
-
-    alert(msg);
+while (true) {
+	opcao = prompt(
+		"Escolha uma opção: ; 1 - Inserir produto ; 2 - Listar produtos ; 3 - Sair"
+	);
+	if (opcao === null) {
+		// usuário cancelou ou fechou a caixa
+		alert("Sistema encerrado");
+		break;
+	}
+	switch (opcao) {
+		case "1": {
+			let nome = prompt("Digite o nome do produto:");
+			if (nome === null) {
+				// usuário cancelou o nome
+				break;
+			}
+			produtos.push(nome);
+			break;
+		}
+		case "2": {
+			if (produtos.length === 0) {
+				alert("Nenhum produto cadastrado.");
+				break;
+			}
+			let mensagem = "Produtos cadastrados: ; ";
+			for (let index = 0; index < produtos.length; index++) {
+                //adiciona o nome do produto na listagem
+				mensagem += `${produtos[index]}\n`;
+			}
+			alert(mensagem);
+			break;
+		}
+		case "3":
+			alert("Sistema encerrado");
+			break;
+		default:
+			break;
+	}
+	if (opcao === "3") {
+		break;
+	}
 }
